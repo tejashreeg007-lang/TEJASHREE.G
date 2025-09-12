@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tejashree Ganesh Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      background-attachment: fixed;
+      color: #333;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #444;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    nav button:hover, nav button.active {
+      background: #f4b400;
+      color: white;
+    }
+
+    .content {
+      display: none;
+      padding: 30px;
+      text-align: center;
+      animation: fadeIn 0.8s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .show {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    ul li {
+      margin: 8px 0;
+    }
+
+    footer {
+      text-align: center;
+      background: #333;
+      color: white;
+      padding: 10px 0;
+      margin-top: 20px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav button {
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      p, ul li {
+        font-size: 16px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      nav button {
+        text-align: center;
+        min-width: 100%;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      p, ul li {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Tejashree Ganesh - Portfolio</header>
+
+  <!-- Navigation -->
+  <nav>
+    <button class="tab active" onclick="showContent('home')">Home</button>
+    <button class="tab" onclick="showContent('about')">About</button>
+    <button class="tab" onclick="showContent('skills')">Skills</button>
+    <button class="tab" onclick="showContent('hobbies')">Hobbies</button>
+    <button class="tab" onclick="showContent('projects')">Projects</button>
+    <button class="tab" onclick="showContent('contact')">Contact</button>
+  </nav>
+
+  <!-- Sections -->
+  <div id="home" class="content show">
+    <h2>Welcome to My Portfolio</h2>
+    <p>Hello! I'm <b>Tejashree Ganesh</b>, a passionate student currently pursuing <b>BCA 2nd Year</b> at <b>Arcot Sri Mahalakshmi Women's College</b>.</p>
+    <p>This portfolio gives you an insight into my skills, hobbies, and projects. Click the tabs above to explore more!</p>
+  </div>
+
+  <div id="about" class="content">
+    <h2>About Me</h2>
+    <p>I am an enthusiastic learner with a passion for coding and creative arts. My goal is to become a skilled software developer and contribute to innovative projects.</p>
+    <p>Currently, I'm exploring various programming languages and web development techniques to improve my technical knowledge.</p>
+  </div>
+
+  <div id="skills" class="content">
+    <h2>My Skills</h2>
+    <p>I have learned several programming languages and tools, including:</p>
+    <ul>
+      <li>C++ Programming</li>
+      <li>Python</li>
+      <li>HTML & CSS</li>
+      <li>Data Structures</li>
+    </ul>
+    <p>I'm constantly practicing to strengthen my coding and problem-solving abilities.</p>
+  </div>
+
+  <div id="hobbies" class="content">
+    <h2>My Hobbies</h2>
+    <p>Beyond coding, I love engaging in activities that refresh my mind and boost creativity:</p>
+    <ul>
+      <li>Dancing – It keeps me active and energetic.</li>
+      <li>Drawing – Helps me express my creativity visually.</li>
+      <li>Singing – A way to relax and enjoy music.</li>
+    </ul>
+  </div>
+
+  <div id="projects" class="content">
+    <h2>My Projects</h2>
+    <p>Some of the projects I have worked on:</p>
+    <ul>
+      <li><b>Portfolio Website:</b> A personal website to showcase my skills and achievements.</li>
+      <li>More exciting projects coming soon!</li>
+    </ul>
+  </div>
+
+  <div id="contact" class="content">
+    <h2>Contact Me</h2>
+    <p>If you'd like to reach out to me, you can contact me via email:</p>
+    <p><b>Email:</b> <a href="mailto:tejashreeg007@gmail.com">tejashreeg007@gmail.com</a></p>
+  </div>
+
+  <footer>
+    <p>© 2025 Tejashree Ganesh Portfolio | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function showContent(tabId) {
+      document.querySelectorAll('.content').forEach(section => {
+        section.classList.remove('show');
+      });
+
+      document.getElementById(tabId).classList.add('show');
+
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
